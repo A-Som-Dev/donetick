@@ -63,7 +63,7 @@ Donetick is an open-source, user-friendly app designed to help you organize task
 
 **Offline Support**: You can access donetick if you lose connection and navigate some areas, but this is very limited functionality at the moment. 
 
-**Multi-Platform Notifications**: Get reminders through the mobile app (we have an alpha iOS app on TestFlight, and the Android APK is available in releases), as well as via Telegram, Discord, or Pushover.
+**Multi-Platform Notifications**: Get reminders through the mobile app (we have an alpha iOS app on TestFlight, and the Android APK is available in releases), as well as via Telegram, Discord, Pushover, or [ntfy](https://ntfy.sh) (self-hosted-friendly).
 
 **Home Assistant Integration**: Manage and view tasks directly within Home Assistant using the official integration. It creates separate to-do lists for each Donetick user. Donetick Home Assistant Integration
 

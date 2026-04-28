@@ -5,6 +5,13 @@ telegram:
   token: ""
 pushover:
   token: ""
+ntfy:
+  url: ""              # e.g. http://ntfy.example.com (leave empty to disable)
+  token: ""            # optional Bearer token for authenticated topics
+  default_title: ""    # falls back to "Donetick" when empty
+  default_tags: ""     # comma-separated, e.g. "white_check_mark,broom"
+  default_priority: "" # 1 (min) to 5 (max), empty = default
+  timeout: 5s
 database:
   type: "sqlite"
   migration: true

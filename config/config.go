@@ -25,6 +25,7 @@ type Config struct {
 	Name                   string              `mapstructure:"name" yaml:"name"`
 	Telegram               TelegramConfig      `mapstructure:"telegram" yaml:"telegram"`
 	Pushover               PushoverConfig      `mapstructure:"pushover" yaml:"pushover"`
+	Ntfy                   NtfyConfig          `mapstructure:"ntfy" yaml:"ntfy"`
 	Database               DatabaseConfig      `mapstructure:"database" yaml:"database"`
 	Jwt                    JwtConfig           `mapstructure:"jwt" yaml:"jwt"`
 	Server                 ServerConfig        `mapstructure:"server" yaml:"server"`
@@ -86,6 +87,15 @@ type TelegramConfig struct {
 
 type PushoverConfig struct {
 	Token string `mapstructure:"token" yaml:"token"`
+}
+
+type NtfyConfig struct {
+	URL             string        `mapstructure:"url" yaml:"url"`
+	Token           string        `mapstructure:"token" yaml:"token"`
+	DefaultTitle    string        `mapstructure:"default_title" yaml:"default_title" default:"Donetick"`
+	DefaultTags     string        `mapstructure:"default_tags" yaml:"default_tags"`
+	DefaultPriority string        `mapstructure:"default_priority" yaml:"default_priority"`
+	Timeout         time.Duration `mapstructure:"timeout" yaml:"timeout" default:"5s"`
 }
 
 type DatabaseConfig struct {
@@ -279,6 +289,12 @@ func configEnvironmentOverrides(config *Config) {
 	}
 	if os.Getenv("DONETICK_PUSHOVER_TOKEN") != "" {
 		config.Pushover.Token = os.Getenv("DONETICK_PUSHOVER_TOKEN")
+	}
+	if os.Getenv("DONETICK_NTFY_URL") != "" {
+		config.Ntfy.URL = os.Getenv("DONETICK_NTFY_URL")
+	}
+	if os.Getenv("DONETICK_NTFY_TOKEN") != "" {
+		config.Ntfy.Token = os.Getenv("DONETICK_NTFY_TOKEN")
 	}
 	if os.Getenv("DONETICK_DISABLE_SIGNUP") == "true" {
 		config.IsUserCreationDisabled = true

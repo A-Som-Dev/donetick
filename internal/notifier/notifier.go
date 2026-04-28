@@ -7,6 +7,7 @@ import (
 	nModel "donetick.com/core/internal/notifier/model"
 	"donetick.com/core/internal/notifier/service/discord"
 	"donetick.com/core/internal/notifier/service/fcm"
+	"donetick.com/core/internal/notifier/service/ntfy"
 	pushover "donetick.com/core/internal/notifier/service/pushover"
 	telegram "donetick.com/core/internal/notifier/service/telegram"
 
@@ -18,16 +19,18 @@ type Notifier struct {
 	Pushover       *pushover.Pushover
 	discord        *discord.DiscordNotifier
 	FCM            *fcm.FCMNotifier
+	Ntfy           *ntfy.Ntfy
 	eventsProducer *events.EventsProducer
 }
 
-func NewNotifier(t *telegram.TelegramNotifier, p *pushover.Pushover, ep *events.EventsProducer, d *discord.DiscordNotifier, f *fcm.FCMNotifier) *Notifier {
+func NewNotifier(t *telegram.TelegramNotifier, p *pushover.Pushover, ep *events.EventsProducer, d *discord.DiscordNotifier, f *fcm.FCMNotifier, n *ntfy.Ntfy) *Notifier {
 	return &Notifier{
 		Telegram:       t,
 		Pushover:       p,
 		eventsProducer: ep,
 		discord:        d,
 		FCM:            f,
+		Ntfy:           n,
 	}
 }
 
@@ -65,6 +68,12 @@ func (n *Notifier) SendNotification(c context.Context, notification *nModel.Noti
 		// currently we have eventProducer to send events always as a webhook
 		// if NotificationPlatform is selected. this a case to catch
 		// when we only want to send a webhook
+	case nModel.NotificationPlatformNtfy:
+		if n.Ntfy == nil {
+			log.Error("Ntfy is not initialized, Skipping sending message")
+			return nil
+		}
+		err = n.Ntfy.SendNotification(c, notification)
 
 	default:
 		log.Error("Unknown notification type", "type", notification.TypeID)

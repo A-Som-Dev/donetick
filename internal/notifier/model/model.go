@@ -39,6 +39,7 @@ const (
 	NotificationPlatformWebhook
 	NotificationPlatformDiscord
 	NotificationPlatformFCM
+	NotificationPlatformNtfy
 )
 
 type JSONB map[string]interface{}
